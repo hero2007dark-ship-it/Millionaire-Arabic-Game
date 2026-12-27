@@ -1,0 +1,18 @@
+{
+  "name": "من سيربح المليون؟",
+  "short_name": "المليون",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#07132f",
+  "theme_color": "#07132f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
