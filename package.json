@@ -1,0 +1,16 @@
+{
+  "name": "millionaire-arabic-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arabic Millionaire game Android wrapper",
+  "scripts": {
+    "build:android": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
