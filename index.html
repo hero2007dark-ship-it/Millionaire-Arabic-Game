@@ -45,7 +45,10 @@ const questions=[
 ["من وضع قوانين الحركة الثلاثة؟",["أينشتاين","غاليليو","إسحاق نيوتن","فاراداي"],2],
 ["ما المضيق الذي يفصل بين آسيا وأمريكا الشمالية؟",["جبل طارق","بيرينغ","هرمز","ملقا"],1],
 ["ما العدد الأولي الزوجي الوحيد؟",["1","2","4","6"],1],
-["أي من هذه العناصر يمتلك أعلى درجة انصهار؟",["الحديد","التنغستن","النحاس","الألمنيوم"],1]
+["أي من هذه العناصر يمتلك أعلى درجة انصهار؟",["الحديد","التنغستن","النحاس","الألمنيوم"],1],
+["ما أكبر كوكب في المجموعة الشمسية؟",["الأرض","زحل","المشتري","نبتون"],2],
+["كم عدد ألوان قوس قزح التقليدية؟",["5","6","7","8"],2],
+["ما عاصمة أستراليا؟",["سيدني","ملبورن","كانبرا","بيرث"],2]
 ];
 const prizes=[1000,2000,3000,5000,10000,20000,30000,50000,75000,100000,250000,350000,500000,750000,1000000];
 const money=n=>n.toLocaleString("en-US")+" درهم";
@@ -61,7 +64,7 @@ function message(s){$("notice").textContent=s;$("notice").classList.add("show")}
 function useLife(id){if(used[id]||locked)return;used[id]=true;$(id).disabled=true;const q=questions[activeQuestions[index]];
 if(id==="fifty"){let wrong=[0,1,2,3].filter(x=>x!==q[2]).sort(()=>Math.random()-.5).slice(0,2);hidden=wrong;renderAnswersOnly();message("تم حذف إجابتين خاطئتين.");}
 if(id==="audience"){let vals=[0,0,0,0];vals[q[2]]=65;let left=35;[0,1,2,3].filter(x=>x!==q[2]).forEach((x,i)=>{vals[x]=i===2?left:Math.floor(Math.random()*left);left-=vals[x]});message("تصويت الجمهور: "+q[1].map((a,i)=>["أ","ب","ج","د"][i]+": "+vals[i]+"%").join(" · "));}
-if(id==="swap"){let candidates=questions.map((q,i)=>i).filter(i=>!activeQuestions.includes(i));if(!candidates.length){message("لا توجد أسئلة بديلة متاحة.");return}activeQuestions[index]=candidates[Math.floor(Math.random()*candidates.length)];hidden=[];render();message("تم تغيير السؤال بنجاح.");}
+if(id==="swap"){let candidates=questions.map((q,i)=>i).filter(i=>i>=15);if(!candidates.length){message("لا توجد أسئلة بديلة متاحة.");return}activeQuestions[index]=candidates[Math.floor(Math.random()*candidates.length)];hidden=[];render();message("تم تغيير السؤال بنجاح.");}
 }
 function renderAnswersOnly(){const q=questions[activeQuestions[index]];$("answers").innerHTML="";q[1].forEach((a,i)=>{if(hidden.includes(i))return;const b=document.createElement("button");b.className="answer";b.innerHTML='<span class="letter">'+["أ","ب","ج","د"][i]+'</span><span></span>';b.lastChild.textContent=a;b.onclick=()=>{if(locked)return;selected=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("confirm").disabled=false};$("answers").appendChild(b)})}
 function finish(title,text,icon){$("game").classList.remove("active");$("end").classList.remove("hidden");$("endTitle").textContent=title;$("endText").textContent=text;$("endIcon").textContent=icon}
