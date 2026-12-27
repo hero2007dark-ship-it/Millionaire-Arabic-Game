@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07132f"><meta name="description" content="لعبة من سيربح المليون؟ - اختبر معلوماتك واربح المليون">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>من سيربح المليون؟</title>
+<style>
+:root{color-scheme:dark;--bg:#07132f;--panel:#101f49;--line:#4263a5;--gold:#ffd166;--cyan:#56d8ee;--white:#f7f8ff;--muted:#b8c5e5;--green:#16794e;--red:#a83245}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -15%,#284b8d 0,#101e49 38%,var(--bg) 75%);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--white);padding:14px 12px 28px}
+button{font:inherit;cursor:pointer}.app{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 14px}.brand{font-weight:900;font-size:clamp(18px,4vw,25px)}.pill{border:1px solid #5873ac;border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
+.hero{border:1px solid #526da8;background:linear-gradient(145deg,#142b61,#0a1738);border-radius:22px;padding:18px;text-align:center;box-shadow:0 18px 45px #0005}.logo{font-size:48px}.hero h1{font-size:clamp(24px,6vw,36px);margin:4px 0;color:var(--gold)}.hero p{color:var(--muted);margin:6px 0 16px}.primary{border:0;border-radius:14px;background:linear-gradient(90deg,#ffe08a,#f2b93f);color:#211600;font-weight:900;padding:13px 22px;min-height:48px;width:100%;box-shadow:0 5px 0 #a66b15}.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #a66b15}
+.game{display:none;gap:13px}.game.active{display:grid}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#101f49;border:1px solid #314d83;border-radius:14px;padding:10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{color:var(--gold);font-size:20px}
+.lifelines{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.life{background:#132653;border:1px solid #5270aa;color:#fff;border-radius:12px;padding:10px 5px;font-size:13px;min-height:48px}.life:disabled{opacity:.35;cursor:not-allowed}
+.question{background:linear-gradient(145deg,#172b5a,#0e1b40);border:1px solid #49639b;border-radius:18px;padding:18px;text-align:center;font-size:clamp(18px,4.5vw,23px);font-weight:800;line-height:1.6;min-height:105px;display:grid;place-items:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{display:flex;align-items:center;gap:9px;text-align:right;background:#12234d;border:1px solid #3d5b94;color:#fff;border-radius:14px;padding:13px 11px;min-height:62px;font-size:15px}.letter{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;background:#233d72;color:var(--gold);font-weight:900}.answer.selected{border:2px solid var(--gold);background:#3b3150}.answer.correct{background:var(--green);border-color:#58d99c}.answer.wrong{background:var(--red);border-color:#ff8291}.answer:disabled{cursor:default}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.secondary{border:1px solid #5872a8;background:#142653;color:#fff;border-radius:13px;padding:12px;min-height:46px}.secondary:disabled{opacity:.4}.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.step{background:#101e43;border:1px solid #263e70;border-radius:8px;text-align:center;padding:7px 3px;font-size:12px;color:#c6d2ee}.step.current{background:#7a5818;border-color:var(--gold);color:#fff;font-weight:900}.step.safe{border-color:#2b9c70}.notice{display:none;background:#132653;border:1px solid #45649c;border-radius:12px;padding:12px;text-align:center;color:#e8edff}.notice.show{display:block}.end{text-align:center;background:#112653;border:1px solid #5270a8;border-radius:18px;padding:20px}.end h2{color:var(--gold)}.hidden{display:none!important}
+@media(max-width:430px){.answers{grid-template-columns:1fr}.answer{min-height:54px}.hero{padding:15px}.lifelines{gap:6px}.life{font-size:12px}.ladder{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><main class="app">
+<header class="top"><div class="brand">🏆 من سيربح المليون؟</div><span class="pill">نسخة عربية · تعمل دون إنترنت</span></header>
+<section class="hero" id="welcome"><div class="logo">💰</div><h1>من سيربح المليون؟</h1><p>15 سؤالاً تفصلك عن الجائزة الكبرى</p><p>استخدم وسائل المساعدة بحكمة، وأجب عن الأسئلة لتصل إلى المليون!</p><button class="primary" id="start">ابدأ اللعب</button></section>
+<section class="game" id="game">
+<div class="stats"><div class="stat"><small>السؤال</small><strong id="progress">1 / 15</strong></div><div class="stat"><small>قيمة السؤال</small><strong id="prize">1,000 درهم</strong></div></div>
+<div class="lifelines"><button class="life" id="fifty">½ 50:50</button><button class="life" id="audience">👥 الجمهور</button><button class="life" id="swap">🔄 تغيير السؤال</button></div>
+<div class="question" id="question"></div><div class="answers" id="answers"></div>
+<div class="notice" id="notice" aria-live="polite"></div>
+<div class="actions"><button class="primary" id="confirm" disabled>تأكيد الإجابة</button><button class="secondary" id="quit">الانسحاب بالجائزة</button></div>
+<div class="ladder" id="ladder"></div>
+</section>
+<section class="end hidden" id="end" aria-live="polite"><div style="font-size:48px" id="endIcon">🏆</div><h2 id="endTitle">أحسنت!</h2><p id="endText"></p><button class="primary" id="again">العب مرة أخرى</button></section>
+</main>
+<script>
+const questions=[
+["ما عاصمة دولة الإمارات العربية المتحدة؟",["دبي","أبوظبي","الشارقة","العين"],1],
+["كم عدد أيام السنة العادية؟",["360","364","365","366"],2],
+["ما الكوكب المعروف بالكوكب الأحمر؟",["الزهرة","المريخ","المشتري","زحل"],1],
+["ما أكبر محيط في العالم؟",["الأطلسي","الهندي","المتجمد الشمالي","الهادئ"],3],
+["كم عدد أضلاع الشكل السداسي؟",["5","6","7","8"],1],
+["ما العنصر الكيميائي الذي رمزه O؟",["الذهب","الأكسجين","الفضة","الهيدروجين"],1],
+["في أي قارة تقع البرازيل؟",["آسيا","أفريقيا","أمريكا الجنوبية","أوروبا"],2],
+["من رسم لوحة الموناليزا؟",["بيكاسو","ليوناردو دافنشي","فان غوخ","مونيه"],1],
+["ما العملة الرسمية لليابان؟",["اليوان","الوون","الين","الروبية"],2],
+["ما أعمق نقطة معروفة في المحيطات؟",["خندق ماريانا","خندق بورتوريكو","خندق جاوة","البحر الأحمر"],0],
+["ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟",["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين"],1],
+["من وضع قوانين الحركة الثلاثة؟",["أينشتاين","غاليليو","إسحاق نيوتن","فاراداي"],2],
+["ما المضيق الذي يفصل بين آسيا وأمريكا الشمالية؟",["جبل طارق","بيرينغ","هرمز","ملقا"],1],
+["ما العدد الأولي الزوجي الوحيد؟",["1","2","4","6"],1],
+["أي من هذه العناصر يمتلك أعلى درجة انصهار؟",["الحديد","التنغستن","النحاس","الألمنيوم"],1]
+];
+const prizes=[1000,2000,3000,5000,10000,20000,30000,50000,75000,100000,250000,350000,500000,750000,1000000];
+const money=n=>n.toLocaleString("en-US")+" درهم";
+let index=0,selected=null,locked=false,used={},hidden=[],earned=0,activeQuestions=[];
+const $=id=>document.getElementById(id);
+function reset(){index=0;selected=null;locked=false;used={};hidden=[];earned=0;activeQuestions=questions.map((q,i)=>i);$("welcome").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.add("active");["fifty","audience","swap"].forEach(id=>$(id).disabled=false);render()}
+function render(){
+const q=questions[activeQuestions[index]];$("progress").textContent=(index+1)+" / 15";$("prize").textContent=money(prizes[index]);$("question").textContent=q[0];$("answers").innerHTML="";selected=null;locked=false;$("confirm").disabled=true;$("notice").classList.remove("show");$("notice").textContent="";
+q[1].forEach((answer,i)=>{if(hidden.includes(i))return;const b=document.createElement("button");b.className="answer";b.innerHTML='<span class="letter">'+["أ","ب","ج","د"][i]+'</span><span></span>';b.lastChild.textContent=answer;b.onclick=()=>{if(locked)return;selected=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("confirm").disabled=false};$("answers").appendChild(b)});
+$("ladder").innerHTML=prizes.map((p,i)=>'<div class="step '+(i===index?"current ":"")+(i===4||i===9?"safe":"")+'">'+(i+1)+". "+p.toLocaleString("en-US")+'</div>').reverse().join("");
+}
+function message(s){$("notice").textContent=s;$("notice").classList.add("show")}
+function useLife(id){if(used[id]||locked)return;used[id]=true;$(id).disabled=true;const q=questions[activeQuestions[index]];
+if(id==="fifty"){let wrong=[0,1,2,3].filter(x=>x!==q[2]).sort(()=>Math.random()-.5).slice(0,2);hidden=wrong;renderAnswersOnly();message("تم حذف إجابتين خاطئتين.");}
+if(id==="audience"){let vals=[0,0,0,0];vals[q[2]]=65;let left=35;[0,1,2,3].filter(x=>x!==q[2]).forEach((x,i)=>{vals[x]=i===2?left:Math.floor(Math.random()*left);left-=vals[x]});message("تصويت الجمهور: "+q[1].map((a,i)=>["أ","ب","ج","د"][i]+": "+vals[i]+"%").join(" · "));}
+if(id==="swap"){let candidates=questions.map((q,i)=>i).filter(i=>!activeQuestions.includes(i));if(!candidates.length){message("لا توجد أسئلة بديلة متاحة.");return}activeQuestions[index]=candidates[Math.floor(Math.random()*candidates.length)];hidden=[];render();message("تم تغيير السؤال بنجاح.");}
+}
+function renderAnswersOnly(){const q=questions[activeQuestions[index]];$("answers").innerHTML="";q[1].forEach((a,i)=>{if(hidden.includes(i))return;const b=document.createElement("button");b.className="answer";b.innerHTML='<span class="letter">'+["أ","ب","ج","د"][i]+'</span><span></span>';b.lastChild.textContent=a;b.onclick=()=>{if(locked)return;selected=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("confirm").disabled=false};$("answers").appendChild(b)})}
+function finish(title,text,icon){$("game").classList.remove("active");$("end").classList.remove("hidden");$("endTitle").textContent=title;$("endText").textContent=text;$("endIcon").textContent=icon}
+$("start").onclick=reset;$("again").onclick=reset;$("fifty").onclick=()=>useLife("fifty");$("audience").onclick=()=>useLife("audience");$("swap").onclick=()=>useLife("swap");
+$("confirm").onclick=()=>{if(selected===null||locked)return;locked=true;const q=questions[activeQuestions[index]],buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b)=>{const letter=b.querySelector(".letter").textContent;const i=["أ","ب","ج","د"].indexOf(letter);if(i===q[2])b.classList.add("correct");if(i===selected&&selected!==q[2])b.classList.add("wrong");b.disabled=true});$("confirm").disabled=true;
+if(selected!==q[2]){const safe=index>=10?100000:index>=5?10000:0;finish("للأسف، إجابة غير صحيحة", "الإجابة الصحيحة: "+q[1][q[2]]+". المبلغ الذي حافظت عليه: "+money(safe)+".","💔");return}
+earned=prizes[index];if(index===14){finish("مبروك! ربحت المليون!", "لقد أجبت عن جميع الأسئلة بشكل صحيح وفزت بمليون درهم!","🏆");return}
+message("إجابة صحيحة! ربحت حتى الآن "+money(earned)+".");const next=document.createElement("button");next.className="primary";next.textContent="السؤال التالي ←";next.style.marginTop="10px";next.onclick=()=>{index++;hidden=[];render()};$("notice").appendChild(next);
+};
+$("quit").onclick=()=>finish("قررت الانسحاب", "احتفظت بمبلغ "+money(earned)+".","💰");
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
