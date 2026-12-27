@@ -1,0 +1,11 @@
+{
+  "appId": "com.millionaire.arabicgame",
+  "appName": "من سيربح المليون",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
